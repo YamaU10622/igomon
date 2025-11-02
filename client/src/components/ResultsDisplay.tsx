@@ -1,6 +1,6 @@
 // client/src/components/ResultsDisplay.tsx
 import { useState, useEffect, useRef, useMemo } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, Link } from 'react-router-dom'
 import { deleteAnswer } from '../utils/api'
 import { rankToNumber, normalizeRank } from '../utils/rankUtils'
 import ToggleButton from '@mui/material/ToggleButton'
@@ -268,7 +268,7 @@ export function ResultsDisplay({
               <div key={answer.id} className="answer-item">
                 <div className="answer-meta">
                   <div className="player-info">
-                    <span className="player-name">名前：{answer.playerName}</span>
+                    <span className="player-name">名前：<Link to = {`/users/${answer.playerName}/${answer.playerRank}`}>{answer.playerName}</Link></span>
                     <span className="player-rank">段位：{answer.playerRank}</span>
                   </div>
                   <div className="answer-actions">
